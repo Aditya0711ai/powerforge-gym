@@ -648,10 +648,43 @@
   </footer>
 
   <script>
-    function submitForm(e) {
+    async function submitForm(e) {
       e.preventDefault();
-      document.getElementById('form-container').style.display = 'none';
-      document.getElementById('successMsg').style.display = 'block';
+      const form = e.target;
+      const btn = form.querySelector('.submit-btn');
+      btn.textContent = '⏳ Submitting...';
+      btn.disabled = true;
+
+      const inputs = form.querySelectorAll('input');
+      const selects = form.querySelectorAll('select');
+
+      const data = {
+        first_name: inputs[0].value,
+        last_name: inputs[1].value,
+        email: inputs[2].value,
+        phone: inputs[3].value,
+        goal: selects[0].value,
+        experience_level: selects[1].value
+      };
+
+      try {
+        const res = await fetch('https://superagent-c481004a.base44.app/functions/saveGymLead', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(data)
+        });
+        const result = await res.json();
+        if (result.success) {
+          document.getElementById('form-container').style.display = 'none';
+          document.getElementById('successMsg').style.display = 'block';
+        } else {
+          throw new Error(result.error || 'Submission failed');
+        }
+      } catch (err) {
+        btn.textContent = '🔥 Start My Free Trial Now';
+        btn.disabled = false;
+        alert('Something went wrong. Please try again!');
+      }
     }
   </script>
 </body>
