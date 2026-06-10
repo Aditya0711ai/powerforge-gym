@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>PowerForge Gym – Start Your Free Trial</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --primary: #FF3B00;
+      --primary-dark: #cc2f00;
+      --dark: #0d0d0d;
+      --dark2: #1a1a1a;
+      --dark3: #242424;
+      --gray: #888;
+      --light: #f5f5f5;
+      --white: #ffffff;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--dark);
+      color: var(--white);
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 18px 60px;
+      background: rgba(13,13,13,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+    .logo { font-family: 'Bebas Neue', sans-serif; font-size: 28px; letter-spacing: 2px; color: var(--primary); }
+    .nav-links { display: flex; gap: 32px; list-style: none; }
+    .nav-links a { color: #ccc; text-decoration: none; font-size: 14px; font-weight: 500; transition: color .2s; }
+    .nav-links a:hover { color: var(--white); }
+    .nav-cta {
+      background: var(--primary); color: #fff; border: none;
+      padding: 11px 26px; border-radius: 6px; font-weight: 700;
+      font-size: 14px; cursor: pointer; transition: background .2s;
+    }
+    .nav-cta:hover { background: var(--primary-dark); }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: flex; align-items: center;
+      padding: 120px 60px 80px;
+      position: relative;
+      background: linear-gradient(135deg, #0d0d0d 50%, #1a0a06 100%);
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; top: -100px; right: -150px;
+      width: 700px; height: 700px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(255,59,0,0.18) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-content { max-width: 620px; position: relative; z-index: 1; }
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255,59,0,0.15); color: var(--primary);
+      border: 1px solid rgba(255,59,0,0.35);
+      padding: 6px 16px; border-radius: 20px;
+      font-size: 12px; font-weight: 700; letter-spacing: 1.5px;
+      text-transform: uppercase; margin-bottom: 24px;
+    }
+    .hero h1 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(52px, 7vw, 88px);
+      line-height: 1.0;
+      letter-spacing: 2px;
+      margin-bottom: 20px;
+    }
+    .hero h1 span { color: var(--primary); }
+    .hero p {
+      font-size: 18px; color: #bbb; line-height: 1.7;
+      margin-bottom: 40px; max-width: 500px;
+    }
+    .hero-actions { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
+    .btn-primary {
+      background: var(--primary); color: #fff;
+      padding: 16px 36px; border-radius: 8px;
+      font-weight: 800; font-size: 16px;
+      text-decoration: none; border: none; cursor: pointer;
+      transition: all .2s; display: inline-block;
+      box-shadow: 0 6px 30px rgba(255,59,0,0.35);
+    }
+    .btn-primary:hover { background: var(--primary-dark); transform: translateY(-2px); box-shadow: 0 10px 40px rgba(255,59,0,0.45); }
+    .btn-ghost {
+      background: transparent; color: #fff;
+      padding: 16px 36px; border-radius: 8px;
+      font-weight: 700; font-size: 16px;
+      text-decoration: none; border: 1px solid rgba(255,255,255,0.2); cursor: pointer;
+      transition: all .2s; display: inline-block;
+    }
+    .btn-ghost:hover { border-color: var(--primary); color: var(--primary); }
+    .hero-stats {
+      display: flex; gap: 40px; margin-top: 60px;
+    }
+    .stat-num { font-family: 'Bebas Neue', sans-serif; font-size: 42px; color: var(--white); }
+    .stat-label { font-size: 13px; color: var(--gray); margin-top: 2px; }
+
+    /* ── TRIAL BANNER ── */
+    .trial-banner {
+      background: var(--primary);
+      padding: 20px 60px;
+      display: flex; align-items: center; justify-content: center; gap: 20px;
+      text-align: center;
+    }
+    .trial-banner strong { font-size: 18px; font-weight: 800; }
+    .trial-banner span { font-size: 15px; opacity: .85; }
+    .trial-banner a {
+      background: #fff; color: var(--primary);
+      padding: 10px 24px; border-radius: 6px;
+      font-weight: 800; font-size: 14px; text-decoration: none;
+      transition: opacity .2s; white-space: nowrap;
+    }
+    .trial-banner a:hover { opacity: .9; }
+
+    /* ── SECTION SHARED ── */
+    section { padding: 100px 60px; }
+    .section-label {
+      font-size: 12px; font-weight: 700; letter-spacing: 2px;
+      text-transform: uppercase; color: var(--primary); margin-bottom: 14px;
+    }
+    .section-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(38px, 4vw, 56px); letter-spacing: 1px; line-height: 1.1;
+    }
+    .section-sub { color: #888; font-size: 16px; margin-top: 12px; max-width: 500px; line-height: 1.7; }
+
+    /* ── PROGRAMS ── */
+    .programs { background: var(--dark2); }
+    .programs-header { text-align: center; margin-bottom: 60px; }
+    .programs-header .section-sub { margin: 12px auto 0; }
+    .programs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 24px; max-width: 1200px; margin: 0 auto;
+    }
+    .program-card {
+      background: var(--dark3);
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 16px; padding: 36px 28px;
+      transition: all .3s; cursor: pointer; position: relative; overflow: hidden;
+    }
+    .program-card::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+      background: var(--primary); transform: scaleX(0); transform-origin: left;
+      transition: transform .3s;
+    }
+    .program-card:hover::before { transform: scaleX(1); }
+    .program-card:hover { border-color: rgba(255,59,0,0.3); transform: translateY(-4px); }
+    .prog-icon { font-size: 38px; margin-bottom: 20px; }
+    .prog-name { font-size: 20px; font-weight: 800; margin-bottom: 10px; }
+    .prog-desc { font-size: 14px; color: #888; line-height: 1.6; margin-bottom: 20px; }
+    .prog-tag {
+      display: inline-block; background: rgba(255,59,0,0.12); color: var(--primary);
+      padding: 4px 12px; border-radius: 4px; font-size: 12px; font-weight: 700;
+    }
+
+    /* ── HOW IT WORKS ── */
+    .how { background: var(--dark); }
+    .how-inner { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+    .steps { margin-top: 40px; display: flex; flex-direction: column; gap: 32px; }
+    .step { display: flex; gap: 20px; align-items: flex-start; }
+    .step-num {
+      min-width: 44px; height: 44px; border-radius: 50%;
+      background: var(--primary); color: #fff;
+      font-weight: 900; font-size: 16px;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .step-title { font-size: 17px; font-weight: 700; margin-bottom: 6px; }
+    .step-desc { font-size: 14px; color: #888; line-height: 1.6; }
+    .how-visual {
+      background: var(--dark3);
+      border-radius: 24px; padding: 48px;
+      border: 1px solid rgba(255,255,255,0.07);
+      text-align: center;
+    }
+    .big-offer {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 80px; line-height: 1; color: var(--primary);
+    }
+    .big-offer-sub { font-size: 22px; font-weight: 800; margin: 8px 0 16px; }
+    .big-offer-note { font-size: 14px; color: #777; margin-bottom: 32px; line-height: 1.6; }
+    .trial-includes { list-style: none; text-align: left; display: flex; flex-direction: column; gap: 14px; }
+    .trial-includes li { display: flex; align-items: center; gap: 10px; font-size: 15px; }
+    .trial-includes li::before { content: '✓'; color: var(--primary); font-weight: 900; font-size: 16px; }
+
+    /* ── TRAINERS ── */
+    .trainers { background: var(--dark2); }
+    .trainers-header { text-align: center; margin-bottom: 60px; }
+    .trainers-header .section-sub { margin: 12px auto 0; }
+    .trainers-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 24px; max-width: 1100px; margin: 0 auto;
+    }
+    .trainer-card {
+      background: var(--dark3); border-radius: 16px; overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.07);
+      transition: transform .3s;
+    }
+    .trainer-card:hover { transform: translateY(-4px); }
+    .trainer-photo {
+      width: 100%; height: 220px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 80px; background: linear-gradient(135deg, #1e1e1e, #2a2a2a);
+    }
+    .trainer-info { padding: 22px; }
+    .trainer-name { font-size: 18px; font-weight: 800; margin-bottom: 4px; }
+    .trainer-title { font-size: 13px; color: var(--primary); font-weight: 600; margin-bottom: 10px; }
+    .trainer-bio { font-size: 13px; color: #888; line-height: 1.6; }
+
+    /* ── TESTIMONIALS ── */
+    .testimonials { background: var(--dark); }
+    .test-header { text-align: center; margin-bottom: 60px; }
+    .test-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 24px; max-width: 1100px; margin: 0 auto;
+    }
+    .test-card {
+      background: var(--dark3); border-radius: 16px; padding: 32px;
+      border: 1px solid rgba(255,255,255,0.07);
+    }
+    .stars { color: #FFB800; font-size: 18px; margin-bottom: 16px; }
+    .test-text { font-size: 15px; color: #ccc; line-height: 1.7; margin-bottom: 20px; font-style: italic; }
+    .test-author { display: flex; align-items: center; gap: 12px; }
+    .test-avatar {
+      width: 44px; height: 44px; border-radius: 50%;
+      background: var(--primary); display: flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 16px;
+    }
+    .test-name { font-weight: 700; font-size: 15px; }
+    .test-meta { font-size: 12px; color: #666; }
+
+    /* ── TRIAL FORM ── */
+    .trial-form-section {
+      background: linear-gradient(135deg, #0d0d0d, #1a0a06);
+      position: relative; overflow: hidden;
+    }
+    .trial-form-section::before {
+      content: ''; position: absolute; top: -200px; left: -200px;
+      width: 600px; height: 600px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(255,59,0,0.12) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .form-inner { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; position: relative; }
+    .form-left .section-title { margin-bottom: 16px; }
+    .form-perks { margin-top: 36px; display: flex; flex-direction: column; gap: 16px; }
+    .perk { display: flex; align-items: center; gap: 14px; }
+    .perk-icon { font-size: 22px; }
+    .perk-text strong { display: block; font-size: 15px; font-weight: 700; }
+    .perk-text span { font-size: 13px; color: #777; }
+    .form-box {
+      background: var(--dark2); border-radius: 24px;
+      padding: 48px 40px;
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+    .form-box h3 { font-size: 22px; font-weight: 800; margin-bottom: 8px; }
+    .form-box p { font-size: 14px; color: #777; margin-bottom: 28px; }
+    .form-group { margin-bottom: 18px; }
+    .form-group label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 7px; color: #ccc; }
+    .form-group input, .form-group select {
+      width: 100%; padding: 13px 16px;
+      background: var(--dark3); border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 8px; color: #fff; font-size: 15px;
+      outline: none; transition: border-color .2s;
+    }
+    .form-group input:focus, .form-group select:focus { border-color: var(--primary); }
+    .form-group select option { background: var(--dark3); }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .submit-btn {
+      width: 100%; padding: 16px;
+      background: var(--primary); color: #fff;
+      border: none; border-radius: 8px;
+      font-weight: 800; font-size: 17px; cursor: pointer;
+      transition: all .2s; margin-top: 8px;
+      box-shadow: 0 6px 30px rgba(255,59,0,0.35);
+    }
+    .submit-btn:hover { background: var(--primary-dark); transform: translateY(-2px); }
+    .form-fine { font-size: 12px; color: #555; text-align: center; margin-top: 14px; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #080808; padding: 60px;
+      display: flex; justify-content: space-between; align-items: center;
+      border-top: 1px solid rgba(255,255,255,0.06); flex-wrap: wrap; gap: 24px;
+    }
+    .footer-logo { font-family: 'Bebas Neue', sans-serif; font-size: 26px; color: var(--primary); }
+    .footer-links { display: flex; gap: 28px; list-style: none; }
+    .footer-links a { color: #555; font-size: 13px; text-decoration: none; transition: color .2s; }
+    .footer-links a:hover { color: #fff; }
+    .footer-copy { font-size: 13px; color: #444; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      nav { padding: 16px 24px; }
+      .nav-links { display: none; }
+      section { padding: 70px 24px; }
+      .hero { padding: 100px 24px 60px; }
+      .hero-stats { gap: 24px; }
+      .how-inner, .form-inner { grid-template-columns: 1fr; gap: 40px; }
+      .trial-banner { flex-direction: column; gap: 12px; padding: 20px 24px; }
+      footer { padding: 40px 24px; flex-direction: column; text-align: center; }
+    }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .hero-content { animation: fadeInUp .7s ease both; }
+
+    /* Success state */
+    .success-msg {
+      display: none; text-align: center; padding: 20px;
+    }
+    .success-msg .check { font-size: 60px; margin-bottom: 16px; }
+    .success-msg h3 { font-size: 22px; font-weight: 800; margin-bottom: 8px; }
+    .success-msg p { color: #888; font-size: 15px; }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="logo">⚡ PowerForge</div>
+    <ul class="nav-links">
+      <li><a href="#programs">Programs</a></li>
+      <li><a href="#trainers">Trainers</a></li>
+      <li><a href="#testimonials">Results</a></li>
+      <li><a href="#trial">Pricing</a></li>
+    </ul>
+    <button class="nav-cta" onclick="document.getElementById('trial').scrollIntoView({behavior:'smooth'})">Start Free Trial</button>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="hero-content">
+      <div class="hero-badge">🔥 Limited Trial — No Credit Card Needed</div>
+      <h1>FORGE YOUR<br><span>STRONGEST</span><br>SELF.</h1>
+      <p>Elite coaching, world-class equipment, and a community that pushes you to the next level. Your transformation starts with a free 7-day trial.</p>
+      <div class="hero-actions">
+        <a href="#trial" class="btn-primary">Claim Your Free Trial</a>
+        <a href="#programs" class="btn-ghost">See Programs</a>
+      </div>
+      <div class="hero-stats">
+        <div>
+          <div class="stat-num">2,400+</div>
+          <div class="stat-label">Active Members</div>
+        </div>
+        <div>
+          <div class="stat-num">98%</div>
+          <div class="stat-label">Satisfaction Rate</div>
+        </div>
+        <div>
+          <div class="stat-num">12+</div>
+          <div class="stat-label">Expert Trainers</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRIAL BANNER -->
+  <div class="trial-banner">
+    <strong>🎉 Special Offer:</strong>
+    <span>Sign up before June 30 and get your first month at 50% off after the trial!</span>
+    <a href="#trial">Grab the Deal →</a>
+  </div>
+
+  <!-- PROGRAMS -->
+  <section class="programs" id="programs">
+    <div class="programs-header">
+      <div class="section-label">What We Offer</div>
+      <div class="section-title">FIND YOUR PROGRAM</div>
+      <p class="section-sub">Whether you're just starting out or a seasoned athlete, we have a program built for your goals.</p>
+    </div>
+    <div class="programs-grid">
+      <div class="program-card">
+        <div class="prog-icon">🏋️</div>
+        <div class="prog-name">Strength & Conditioning</div>
+        <div class="prog-desc">Build raw power and functional strength with progressive overload systems designed by certified coaches.</div>
+        <span class="prog-tag">All Levels</span>
+      </div>
+      <div class="program-card">
+        <div class="prog-icon">🔥</div>
+        <div class="prog-name">HIIT & Cardio Burn</div>
+        <div class="prog-desc">High-intensity interval training that torches calories, boosts metabolism, and gets results fast.</div>
+        <span class="prog-tag">Fat Loss</span>
+      </div>
+      <div class="program-card">
+        <div class="prog-icon">🧘</div>
+        <div class="prog-name">Yoga & Mobility</div>
+        <div class="prog-desc">Improve flexibility, reduce injury risk, and build mental clarity with guided yoga and mobility work.</div>
+        <span class="prog-tag">Recovery</span>
+      </div>
+      <div class="program-card">
+        <div class="prog-icon">🥊</div>
+        <div class="prog-name">Boxing & Combat Fitness</div>
+        <div class="prog-desc">Channel your inner fighter with boxing-inspired circuits that build coordination, confidence, and core strength.</div>
+        <span class="prog-tag">High Energy</span>
+      </div>
+      <div class="program-card">
+        <div class="prog-icon">🏃</div>
+        <div class="prog-name">Endurance Training</div>
+        <div class="prog-desc">Structured running and rowing programs to build cardiovascular base and push your aerobic limits.</div>
+        <span class="prog-tag">Cardio</span>
+      </div>
+      <div class="program-card">
+        <div class="prog-icon">👥</div>
+        <div class="prog-name">Personal Training</div>
+        <div class="prog-desc">1-on-1 coaching sessions tailored entirely to your goals, schedule, and fitness level.</div>
+        <span class="prog-tag">Premium</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="how" id="how">
+    <div class="how-inner">
+      <div>
+        <div class="section-label">Getting Started</div>
+        <div class="section-title">YOUR FREE TRIAL IN 3 STEPS</div>
+        <div class="steps">
+          <div class="step">
+            <div class="step-num">1</div>
+            <div>
+              <div class="step-title">Fill Out the Form</div>
+              <div class="step-desc">Takes 60 seconds. No credit card required. Just your name, email, and your goal.</div>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">2</div>
+            <div>
+              <div class="step-title">Book Your First Class</div>
+              <div class="step-desc">We'll match you with the perfect program and trainer based on your goals and experience.</div>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">3</div>
+            <div>
+              <div class="step-title">Train Free for 7 Days</div>
+              <div class="step-desc">Experience unlimited classes, coaching, and access to all facilities — completely free.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="how-visual">
+        <div class="big-offer">7</div>
+        <div style="font-family:'Bebas Neue',sans-serif;font-size:32px;letter-spacing:1px;">DAYS FREE</div>
+        <div class="big-offer-sub">No Commitment. No Card. Just Results.</div>
+        <div class="big-offer-note">Experience everything PowerForge has to offer before deciding on a membership plan.</div>
+        <ul class="trial-includes">
+          <li>Unlimited group classes</li>
+          <li>Full access to all equipment</li>
+          <li>1 free personal training session</li>
+          <li>Nutrition & goal consultation</li>
+          <li>Locker room & towel service</li>
+          <li>Cancel anytime, zero pressure</li>
+        </ul>
+        <br/>
+        <a href="#trial" class="btn-primary" style="display:block;text-align:center;">Start My Free Trial →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRAINERS -->
+  <section class="trainers" id="trainers">
+    <div class="trainers-header">
+      <div class="section-label">Meet the Team</div>
+      <div class="section-title">YOUR COACHES</div>
+      <p class="section-sub">Our certified trainers are obsessed with helping you reach your personal best — every single session.</p>
+    </div>
+    <div class="trainers-grid">
+      <div class="trainer-card">
+        <div class="trainer-photo">💪</div>
+        <div class="trainer-info">
+          <div class="trainer-name">Marcus Cole</div>
+          <div class="trainer-title">Head Strength Coach</div>
+          <div class="trainer-bio">NSCA-CSCS certified. Former D1 athlete with 10+ years helping clients hit PRs they never thought possible.</div>
+        </div>
+      </div>
+      <div class="trainer-card">
+        <div class="trainer-photo">🔥</div>
+        <div class="trainer-info">
+          <div class="trainer-name">Priya Nair</div>
+          <div class="trainer-title">HIIT & Nutrition Coach</div>
+          <div class="trainer-bio">ACE certified with a background in sports nutrition. Her sessions are legendary — come ready to sweat.</div>
+        </div>
+      </div>
+      <div class="trainer-card">
+        <div class="trainer-photo">🥊</div>
+        <div class="trainer-info">
+          <div class="trainer-name">Dillon Hayes</div>
+          <div class="trainer-title">Boxing & Combat Fitness</div>
+          <div class="trainer-bio">Pro amateur boxing background. Makes combat fitness accessible — and seriously addictive — for everyone.</div>
+        </div>
+      </div>
+      <div class="trainer-card">
+        <div class="trainer-photo">🧘</div>
+        <div class="trainer-info">
+          <div class="trainer-name">Sofia Martinez</div>
+          <div class="trainer-title">Yoga & Mobility Specialist</div>
+          <div class="trainer-bio">200-hr RYT. Bridges the gap between performance and recovery so your body stays in the game longer.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="testimonials" id="testimonials">
+    <div class="test-header">
+      <div class="section-label">Real Members</div>
+      <div class="section-title">RESULTS THAT SPEAK</div>
+    </div>
+    <div class="test-grid">
+      <div class="test-card">
+        <div class="stars">★★★★★</div>
+        <p class="test-text">"I lost 22 lbs in 3 months and finally feel confident in my body. The coaches here actually care about your progress. Best decision I've made."</p>
+        <div class="test-author">
+          <div class="test-avatar">J</div>
+          <div>
+            <div class="test-name">Jamie R.</div>
+            <div class="test-meta">Member for 6 months</div>
+          </div>
+        </div>
+      </div>
+      <div class="test-card">
+        <div class="stars">★★★★★</div>
+        <p class="test-text">"The free trial sold me instantly. I've been to a lot of gyms and nothing compares to the energy and quality here. Worth every penny."</p>
+        <div class="test-author">
+          <div class="test-avatar">A</div>
+          <div>
+            <div class="test-name">Alex T.</div>
+            <div class="test-meta">Member for 1 year</div>
+          </div>
+        </div>
+      </div>
+      <div class="test-card">
+        <div class="stars">★★★★★</div>
+        <p class="test-text">"Marcus added 40 lbs to my deadlift in 8 weeks. The programming is intelligent, the equipment is top-notch, and the community is unreal."</p>
+        <div class="test-author">
+          <div class="test-avatar">K</div>
+          <div>
+            <div class="test-name">Kevin M.</div>
+            <div class="test-meta">Member for 9 months</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRIAL FORM -->
+  <section class="trial-form-section" id="trial">
+    <div class="form-inner">
+      <div class="form-left">
+        <div class="section-label">Free Trial</div>
+        <div class="section-title">START FOR FREE.<br>STAY BECAUSE IT WORKS.</div>
+        <p class="section-sub" style="margin-top:14px;">Your first 7 days are completely free. No credit card, no hidden fees, no commitment.</p>
+        <div class="form-perks">
+          <div class="perk"><div class="perk-icon">🎯</div><div class="perk-text"><strong>Goal-Based Matching</strong><span>We pair you with the right coach and program from day one.</span></div></div>
+          <div class="perk"><div class="perk-icon">📅</div><div class="perk-text"><strong>Flexible Scheduling</strong><span>Morning, evening, or weekend — classes run 7 days a week.</span></div></div>
+          <div class="perk"><div class="perk-icon">🤝</div><div class="perk-text"><strong>Community Support</strong><span>Join a tribe that hypes you up, not tears you down.</span></div></div>
+          <div class="perk"><div class="perk-icon">💰</div><div class="perk-text"><strong>No Pressure Sales</strong><span>Zero hard sells. If you love it, you'll know. We trust that.</span></div></div>
+        </div>
+      </div>
+      <div class="form-box">
+        <div id="form-container">
+          <h3>Claim Your 7-Day Free Trial</h3>
+          <p>Fill in your details and we'll reach out within 24 hours.</p>
+          <form id="trialForm" onsubmit="submitForm(event)">
+            <div class="form-row">
+              <div class="form-group">
+                <label>First Name</label>
+                <input type="text" placeholder="John" required />
+              </div>
+              <div class="form-group">
+                <label>Last Name</label>
+                <input type="text" placeholder="Doe" required />
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Email Address</label>
+              <input type="email" placeholder="john@email.com" required />
+            </div>
+            <div class="form-group">
+              <label>Phone Number</label>
+              <input type="tel" placeholder="+1 (555) 000-0000" />
+            </div>
+            <div class="form-group">
+              <label>Your Primary Goal</label>
+              <select required>
+                <option value="" disabled selected>Select a goal...</option>
+                <option>Lose Weight & Burn Fat</option>
+                <option>Build Muscle & Strength</option>
+                <option>Improve Cardio & Endurance</option>
+                <option>Increase Flexibility & Mobility</option>
+                <option>Learn Combat / Boxing</option>
+                <option>General Fitness & Health</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Experience Level</label>
+              <select required>
+                <option value="" disabled selected>Select your level...</option>
+                <option>Complete Beginner</option>
+                <option>Some Experience (1–2 years)</option>
+                <option>Intermediate (2–5 years)</option>
+                <option>Advanced (5+ years)</option>
+              </select>
+            </div>
+            <button type="submit" class="submit-btn">🔥 Start My Free Trial Now</button>
+            <p class="form-fine">By submitting, you agree to be contacted about your trial. No spam, ever.</p>
+          </form>
+        </div>
+        <div class="success-msg" id="successMsg">
+          <div class="check">🎉</div>
+          <h3>You're In!</h3>
+          <p>We'll reach out within 24 hours to book your first session. Get ready to transform.</p>
+          <br/>
+          <p style="color:#555;font-size:13px;">Check your email for a confirmation.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-logo">⚡ PowerForge</div>
+    <ul class="footer-links">
+      <li><a href="#programs">Programs</a></li>
+      <li><a href="#trainers">Trainers</a></li>
+      <li><a href="#testimonials">Results</a></li>
+      <li><a href="#trial">Free Trial</a></li>
+    </ul>
+    <div class="footer-copy">© 2026 PowerForge Gym. All rights reserved.</div>
+  </footer>
+
+  <script>
+    function submitForm(e) {
+      e.preventDefault();
+      document.getElementById('form-container').style.display = 'none';
+      document.getElementById('successMsg').style.display = 'block';
+    }
+  </script>
+</body>
+</html>
